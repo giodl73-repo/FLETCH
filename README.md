@@ -5,7 +5,7 @@
 **Series:** [Tools & Infrastructure](https://github.com/giodl73-repo/giodl73-repo/blob/main/series/tools-infrastructure.md).
 
 **Review roles:** This repo uses
-[ROLES](https://github.com/giodl73-repo/ROLES), the `.roles` convention for
+[ROLES](https://github.com/giodl73-repo/CHARTER/tree/main/projects/roles), the `.roles` convention for
 repository-local review panels.
 
 ## Browser registry explorer
@@ -46,9 +46,9 @@ Sources → FLETCH → MDCROP → LATTICE → WITNESS
 | Repo | Responsibility |
 |------|----------------|
 | **FLETCH** | Acquire, verify, cache, partition, and bundle source material. |
-| [MDCROP](https://github.com/giodl73-repo/MDCROP) | Index and select bounded, provenance-aware candidate context. |
+| [MDCROP](https://github.com/giodl73-repo/MDVIEW/tree/main/projects/mdcrop) | Index and select bounded, provenance-aware candidate context. |
 | [LATTICE](https://github.com/giodl73-repo/LATTICE) | Apply closure, meet/join, budgets, frontiers, packs, and receipts. |
-| [WITNESS](https://github.com/giodl73-repo/WITNESS) | Capture harness events, checkpoints, context deltas, and deterministic replay. |
+| [WITNESS](https://github.com/giodl73-repo/LATTICE/tree/main/projects/witness) | Capture harness events, checkpoints, context deltas, and deterministic replay. |
 
 The dependency boundaries remain explicit: fetching is not selection, selection
 is not semantic closure, and closure is not harness execution.
