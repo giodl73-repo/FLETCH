@@ -1,12 +1,19 @@
 # FLETCH
 
-**Fetch, ledger, export, trust, cache, hash.**
+If a research tool fetches the same dataset tomorrow, can you tell which copy
+it used today? FLETCH gives the source a name, records its declared origin and
+metadata, and keeps acquisition, caching, and export decisions available to
+the tools that use it.
+
+<a href="https://giodl73-repo.github.io/FLETCH/"><img src="docs/images/registry-north-search.png" alt="FLETCH registry findings showing two matching declarations, a stations source and an observations partition" width="820"></a>
+
+*Load the example, search for `north`, and choose **Inspect and search**. The
+two matching declarations show how a source and a dated partition can share
+region metadata. Select the image to try the same search.*
 
 **Series:** [Tools & Infrastructure](https://github.com/giodl73-repo/giodl73-repo/blob/main/series/tools-infrastructure.md).
 
-**Review roles:** This repo uses
-[ROLES](https://github.com/giodl73-repo/CHARTER/tree/main/projects/roles), the `.roles` convention for
-repository-local review panels.
+[Review roles](https://github.com/giodl73-repo/CHARTER/tree/main/projects/roles)
 
 ## Browser registry explorer
 
@@ -46,7 +53,7 @@ Sources → FLETCH → MDCROP → LATTICE → WITNESS
 | Repo | Responsibility |
 |------|----------------|
 | **FLETCH** | Acquire, verify, cache, partition, and bundle source material. |
-| [MDCROP](https://github.com/giodl73-repo/MDVIEW/tree/main/projects/mdcrop) | Index and select bounded, provenance-aware candidate context. |
+| [MDCROP](https://github.com/giodl73-repo/MDKIT/tree/main/projects/mdcrop) | Index and select bounded, provenance-aware candidate context. |
 | [LATTICE](https://github.com/giodl73-repo/LATTICE) | Apply closure, meet/join, budgets, frontiers, packs, and receipts. |
 | [WITNESS](https://github.com/giodl73-repo/LATTICE/tree/main/projects/witness) | Capture harness events, checkpoints, context deltas, and deterministic replay. |
 
