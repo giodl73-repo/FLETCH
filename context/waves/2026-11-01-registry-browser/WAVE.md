@@ -29,3 +29,9 @@ strict host/WASM lint; native compiled CLI smokes; ICELINES commands from
  docs/compatibility.md with actual local dependency override verified. No live
 remote sources or other-session changes. Close with all parliament/editorial/
 stakeholder/panel lenses and exact release evidence before a TRACKER snapshot.
+
+## Portfolio acceptance replay
+
+The [registry acceptance record](../../../ACCEPTANCE.md) records the live
+mobile search, invalid registry recovery, exact report export, and native
+inspector tests at revision `36cbe9e`.
