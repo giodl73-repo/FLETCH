@@ -18,7 +18,15 @@ for name in ['Cargo.toml','Cargo.lock','crates/fletch-core/Cargo.toml']:
  elif name=='Cargo.lock':
   after['package']=[p for p in after['package'] if p['name']!='fletch-registry']
   next(p for p in after['package'] if p['name']=='fletch-core')['dependencies'].remove('fletch-registry')
- else:del after['dependencies']['fletch-registry']
+ else:
+  del after['dependencies']['fletch-registry']
+  assert after['package'].pop('metadata') == {'bick': {'role': 'implementation'}}
  assert before==after,name+' changed beyond the local extracted dependency'
-subprocess.run(['git','diff','--exit-code',ENTRY,'--','crates/fletch-cli','crates/fletch-mock-client','docs/specs','LICENSE'],cwd=R,check=True)
+app_manifests = ['crates/fletch-cli/Cargo.toml', 'crates/fletch-mock-client/Cargo.toml']
+for name in app_manifests:
+ before = subprocess.check_output(['git', 'show', ENTRY + ':' + name], cwd=R).decode()
+ after = (R / name).read_text(encoding='utf-8')
+ assert after == before.rstrip() + '\n\n[package.metadata.bick]\nrole = "binary"\n', name
+subprocess.run(['git','diff','--exit-code',ENTRY,'--','crates/fletch-cli','crates/fletch-mock-client','docs/specs','LICENSE',
+               *[':(exclude)' + name for name in app_manifests]],cwd=R,check=True)
 print('Mechanical extraction exact; all remaining core/native CLI/mock/spec/license and third-party Cargo pins preserved')
